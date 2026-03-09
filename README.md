@@ -21,7 +21,7 @@ A API gerencia três domínios isolados para garantir a segurança:
 
 1.  **Clonar o repositório:**
     ```bash
-    git clone [https://github.com/MartinGBB/ClinicalShare-API.git](https://github.com/MartinGBB/ClinicalShare-API.git)
+    git clone https://github.com/MartinGBB/ClinicalShare-API.git
     ```
 2.  **Backend:** Acessar a pasta `/` e executar `dotnet run`.
 
