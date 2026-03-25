@@ -1,0 +1,35 @@
+namespace ClinicalShare.Domain.Entities;
+
+public class User
+{
+  public Guid Id { get; private set; }
+  public string Email { get; private set; }
+  public string Password { get; private set; }
+  public string Name { get; private set; }
+  public string LastName { get; private set; }
+  public DateTime CreatedAt { get; private set; }
+  public DateTime UpdatedAt { get; private set; }
+
+  protected User() { } // exigência do Entity Framework Core.
+
+  public User(string email, string password, string name, string lastName)
+  {
+    if (string.IsNullOrWhiteSpace(email)) throw new ArgumentException("Precisa preencher o Email");
+    if (string.IsNullOrWhiteSpace(name)) throw new ArgumentException("Precisa preencher o Nome");
+
+    Id = Guid.NewGuid();
+    Email = email.ToLowerInvariant();
+    Password = password;
+    Name = name;
+    LastName = lastName;
+    CreatedAt = DateTime.UtcNow;
+    UpdatedAt = DateTime.UtcNow;
+  }
+
+  public void UpdatePassword(string newPassword)
+  {
+    if (string.IsNullOrWhiteSpace(newPassword)) throw new ArgumentException("Precisa preencher a nova Senha");
+    Password = newPassword;
+    UpdatedAt = DateTime.UtcNow;
+  }
+}
