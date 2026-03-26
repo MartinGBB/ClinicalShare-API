@@ -1,0 +1,9 @@
+namespace ClinicalShare.Domain.Repositories;
+
+using ClinicalShare.Domain.Entities;
+
+public interface IUserRepository
+{
+  Task AddAsync(User user);
+  Task<bool> ExistsByEmailAsync(string email);
+}
