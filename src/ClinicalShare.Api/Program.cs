@@ -1,7 +1,30 @@
+using ClinicalShare.Application.UseCases.User;
+using ClinicalShare.Domain.Repositories;
+using ClinicalShare.Domain.Services;
+using ClinicalShare.Infrastructure.Persistence;
+using ClinicalShare.Infrastructure.Repositories;
+using ClinicalShare.Infrastructure.Services;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
+
+// Configurancao do Banco de Dados
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseNpgsql(connectionString));
+
+// Injeção de Dependência
+// AddScoped: Cria uma instância por requisição HTTP
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<RegisterUserUseCase>();
+
+// AddSingleton: Cria uma única instância para o gerador de hash
+builder.Services.AddSingleton<IPasswordHasher, BCryptPasswordHasher>();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+builder.Services.AddControllers(); // Habilita Controllers
 
 var app = builder.Build();
 
@@ -13,4 +36,6 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.MapControllers(); // Mapeamento das rotas
+
 app.Run();
