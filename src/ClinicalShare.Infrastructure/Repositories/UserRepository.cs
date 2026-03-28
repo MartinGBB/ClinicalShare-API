@@ -15,7 +15,8 @@ public class UserRepository(AppDbContext context) : IUserRepository
 
   public async Task<bool> ExistsByEmailAsync(string email)
   {
-    return await context.Users.AnyAsync(u => u.Email.Equals(email, StringComparison.InvariantCultureIgnoreCase));
+    var normalizedEmail = email.ToLowerInvariant();
+    return await context.Users.AnyAsync(u => u.Email == normalizedEmail);
   }
 
   public async Task<bool> ExistsByIdAsync(Guid id)
