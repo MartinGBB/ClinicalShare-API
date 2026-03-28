@@ -11,7 +11,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Configurancao do Banco de Dados
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseNpgsql(connectionString));
+    options.UseNpgsql(connectionString)
+    .UseSnakeCaseNamingConvention());
 
 // Injeção de Dependência
 // AddScoped: Cria uma instância por requisição HTTP
