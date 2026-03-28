@@ -17,6 +17,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 // AddScoped: Cria uma instância por requisição HTTP
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<RegisterUserUseCase>();
+builder.Services.AddScoped<GetUserByIdUseCase>();
 
 // AddSingleton: Cria uma única instância para o gerador de hash
 builder.Services.AddSingleton<IPasswordHasher, BCryptPasswordHasher>();

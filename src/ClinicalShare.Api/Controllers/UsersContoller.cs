@@ -6,9 +6,10 @@ using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
 [Route("api/[controller]")]
-public class UsersController(RegisterUserUseCase registerUserUseCase) : ControllerBase
+public class UsersController(RegisterUserUseCase registerUserUseCase, GetUserByIdUseCase getUserByIdUseCase) : ControllerBase
 {
   private readonly RegisterUserUseCase _registerUserUseCase = registerUserUseCase;
+  private readonly GetUserByIdUseCase _getUserByIdUseCase = getUserByIdUseCase;
 
   [HttpPost]
   public async Task<IActionResult> Register([FromBody] RegisterUserRequest request)
@@ -25,6 +26,20 @@ public class UsersController(RegisterUserUseCase registerUserUseCase) : Controll
     catch (InvalidOperationException ex)
     {
       return Conflict(new { Error = ex.Message });
+    }
+  }
+
+  [HttpGet("{id}")]
+  public async Task<IActionResult> GetById(Guid id)
+  {
+    try
+    {
+      var user = await _getUserByIdUseCase.ExecuteAsync(id);
+      return Ok(user);
+    }
+    catch (ArgumentException ex)
+    {
+      return NotFound(new { Error = ex.Message });
     }
   }
 }
