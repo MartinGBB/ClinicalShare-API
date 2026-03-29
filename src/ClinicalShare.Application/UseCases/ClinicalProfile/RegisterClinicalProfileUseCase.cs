@@ -4,7 +4,7 @@ using ClinicalShare.Application.DTOs.ClinicalProfile;
 using ClinicalShare.Domain.Entities;
 using ClinicalShare.Domain.Repositories;
 
-class CreateClinicalProfileUseCase(IClinicalProfileRepository clinicalProfile, IUserRepository userRepository)
+public class RegisterClinicalProfileUseCase(IClinicalProfileRepository clinicalProfile, IUserRepository userRepository)
 {
   private readonly IClinicalProfileRepository _clinicalProfileRepository = clinicalProfile;
   private readonly IUserRepository _userRepository = userRepository;
@@ -16,9 +16,12 @@ class CreateClinicalProfileUseCase(IClinicalProfileRepository clinicalProfile, I
       throw new InvalidOperationException("Usuário não encontrado");
     }
 
+    var userData = await _userRepository.GetByIdAsync(request.UserId);
+    var fullName = $"{userData!.Name} {userData.LastName}";
+
     var clinicalProfile = new ClinicalProfile(
       request.UserId,
-      request.FullName,
+      fullName,
       request.BloodType,
       request.EmergencyContactName,
       request.EmergencyContactPhone,
