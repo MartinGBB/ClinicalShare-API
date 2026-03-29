@@ -10,14 +10,13 @@ public class RegisterClinicalProfileUseCase(IClinicalProfileRepository clinicalP
   private readonly IUserRepository _userRepository = userRepository;
   public async Task<Guid> ExecuteAsync(RegisterClinicalProfileRequest request)
   {
-    var UserExist = await _userRepository.ExistsByIdAsync(request.UserId);
-    if (!UserExist)
+    var user = await _userRepository.GetByIdAsync(request.UserId);
+    if (user == null)
     {
-      throw new InvalidOperationException("Usuário não encontrado");
+      throw new InvalidOperationException("Usuário não encontrado.");
     }
 
-    var userData = await _userRepository.GetByIdAsync(request.UserId);
-    var fullName = $"{userData!.Name} {userData.LastName}";
+    var fullName = $"{user.Name} {user.LastName}";
 
     var clinicalProfile = new ClinicalProfile(
       request.UserId,

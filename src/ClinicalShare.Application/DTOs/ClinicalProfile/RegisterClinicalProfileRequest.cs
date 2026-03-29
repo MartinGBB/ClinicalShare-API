@@ -3,7 +3,6 @@ namespace ClinicalShare.Application.DTOs.ClinicalProfile;
 public record RegisterClinicalProfileRequest
 {
   public Guid UserId { get; set; }
-  public string FullName { get; set; } = null!;
   public string BloodType { get; set; } = null!;
   public string EmergencyContactName { get; set; } = null!;
   public string EmergencyContactPhone { get; set; } = null!;
