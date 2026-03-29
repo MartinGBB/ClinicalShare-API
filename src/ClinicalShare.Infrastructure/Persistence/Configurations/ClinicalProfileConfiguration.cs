@@ -27,6 +27,8 @@ public class ClinicalProfileConfiguration : IEntityTypeConfiguration<ClinicalPro
 
     builder.Property(cp => cp.Allergies);
 
+    builder.Property(cp => cp.Diseases);
+
     builder.Property(cp => cp.Medications);
 
     builder.Property(cp => cp.Surgeries);

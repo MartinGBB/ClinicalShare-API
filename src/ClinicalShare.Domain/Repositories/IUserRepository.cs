@@ -9,4 +9,5 @@ public interface IUserRepository
   Task<bool> ExistsByIdAsync(Guid id);
   Task<User?> GetByIdAsync(Guid id);
   Task RemoveAsync(Guid id);
+  Task UpdateAsync(User user);
 }

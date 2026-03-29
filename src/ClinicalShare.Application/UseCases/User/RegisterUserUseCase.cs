@@ -21,7 +21,7 @@ public class RegisterUserUseCase(IUserRepository userRepository, IPasswordHasher
 
         var hashedPassword = _passwordHasher.Hash(request.Password);
 
-        var user = new User(request.Email, hashedPassword, request.Name, request.LastName);
+        var user = new User(request.Email, hashedPassword, request.Gender, request.Name, request.LastName);
         await _userRepository.AddAsync(user);
         return user.Id;
     }

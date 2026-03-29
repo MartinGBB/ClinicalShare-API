@@ -9,6 +9,7 @@ public class ClinicalProfile
   public string? Allergies { get; private set; }
   public string? Medications { get; private set; }
   public string? Surgeries { get; private set; }
+  public string? Diseases { get; private set; }
   public string EmergencyContactName { get; private set; } = null!;
   public string EmergencyContactPhone { get; private set; } = null!;
   public DateTime CreatedAt { get; private set; }
@@ -23,6 +24,7 @@ public class ClinicalProfile
     string emergencyContactName,
     string emergencyContactPhone,
     string? allergies = null,
+    string? diseases = null,
     string? medications = null,
     string? surgeries = null
     )
@@ -39,10 +41,32 @@ public class ClinicalProfile
     Allergies = allergies;
     Medications = medications;
     Surgeries = surgeries;
+    Diseases = diseases;
     EmergencyContactName = emergencyContactName;
     EmergencyContactPhone = emergencyContactPhone;
     CreatedAt = DateTime.UtcNow;
     UpdatedAt = DateTime.UtcNow;
   }
 
+  public void UpdateMedicalData(
+      string bloodType,
+      string allergies,
+      string medications,
+      string diseases,
+      string surgeries)
+  {
+    BloodType = bloodType;
+    Allergies = allergies;
+    Medications = medications;
+    Diseases = diseases;
+    Surgeries = surgeries;
+    UpdatedAt = DateTime.UtcNow;
+  }
+
+  public void UpdateEmergencyContacts(string contactName, string contactPhone)
+  {
+    EmergencyContactName = contactName;
+    EmergencyContactPhone = contactPhone;
+    UpdatedAt = DateTime.UtcNow;
+  }
 }

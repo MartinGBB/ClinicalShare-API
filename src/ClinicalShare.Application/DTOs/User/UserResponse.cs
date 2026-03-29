@@ -1,3 +1,5 @@
+using ClinicalShare.Domain.Enums;
+
 namespace ClinicalShare.Application.DTOs.User;
 
 public record UserResponse(
@@ -5,5 +7,6 @@ public record UserResponse(
   string Email,
   string Name,
   string LastName,
+  Gender Gender,
   DateTime CreatedAt
 );

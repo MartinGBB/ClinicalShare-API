@@ -43,6 +43,10 @@ namespace ClinicalShare.Infrastructure.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at");
 
+                    b.Property<string>("Diseases")
+                        .HasColumnType("text")
+                        .HasColumnName("diseases");
+
                     b.Property<string>("EmergencyContactName")
                         .IsRequired()
                         .HasMaxLength(150)
@@ -149,6 +153,12 @@ namespace ClinicalShare.Infrastructure.Migrations
                         .HasMaxLength(150)
                         .HasColumnType("character varying(150)")
                         .HasColumnName("email");
+
+                    b.Property<string>("Gender")
+                        .IsRequired()
+                        .HasMaxLength(1)
+                        .HasColumnType("character varying(1)")
+                        .HasColumnName("gender");
 
                     b.Property<string>("LastName")
                         .IsRequired()

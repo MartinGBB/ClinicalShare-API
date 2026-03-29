@@ -8,5 +8,6 @@ public record RegisterClinicalProfileRequest
   public string EmergencyContactPhone { get; set; } = null!;
   public string? Allergies { get; set; }
   public string? Medications { get; set; }
+  public string? Diseases { get; set; }
   public string? Surgeries { get; set; }
 }

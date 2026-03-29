@@ -21,6 +21,7 @@ public class GetUserByIdUseCase(IUserRepository userRepository)
       user.Email,
       user.Name,
       user.LastName,
+      user.Gender,
       user.CreatedAt
     );
 

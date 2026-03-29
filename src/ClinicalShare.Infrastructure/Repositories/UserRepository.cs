@@ -35,4 +35,10 @@ public class UserRepository(AppDbContext context) : IUserRepository
       .Where(u => u.Id == id)
       .ExecuteDeleteAsync();
   }
+
+  public async Task UpdateAsync(User user)
+  {
+    context.Users.Update(user);
+    await context.SaveChangesAsync();
+  }
 }
