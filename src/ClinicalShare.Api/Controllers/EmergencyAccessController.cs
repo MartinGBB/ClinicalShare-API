@@ -8,14 +8,12 @@ using Microsoft.AspNetCore.Mvc;
 [Route("api/[controller]")]
 public class EmergencyAccessController(CreateEmergencyAccessUseCase createEmergencyAccessUseCase) : ControllerBase
 {
-  private readonly CreateEmergencyAccessUseCase _createEmergencyAccessUseCase = createEmergencyAccessUseCase;
-
   [HttpPost]
   public async Task<IActionResult> Create([FromBody] CreateEmergencyAccessRequest request)
   {
     try
     {
-      var accessGuid = await _createEmergencyAccessUseCase.ExecuteAsync(request);
+      var accessGuid = await createEmergencyAccessUseCase.ExecuteAsync(request);
       return CreatedAtAction(nameof(Create), new { accessId = accessGuid }, new { accessId = accessGuid });
     }
     catch (ArgumentException ex)

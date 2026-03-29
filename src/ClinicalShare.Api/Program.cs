@@ -6,6 +6,8 @@ using ClinicalShare.Infrastructure.Persistence;
 using ClinicalShare.Infrastructure.Repositories;
 using ClinicalShare.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
+using ClinicalShare.Domain.Entities;
+using ClinicalShare.Application.UseCases.EmergencyAccess;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,6 +25,9 @@ builder.Services.AddScoped<GetUserByIdUseCase>();
 
 builder.Services.AddScoped<IClinicalProfileRepository, ClinicalProfileRepository>();
 builder.Services.AddScoped<RegisterClinicalProfileUseCase>();
+
+builder.Services.AddScoped<IEmergencyAccessRepository, EmergencyAccessRepository>();
+builder.Services.AddScoped<CreateEmergencyAccessUseCase>();
 
 // AddSingleton: Cria uma única instância para o gerador de hash
 builder.Services.AddSingleton<IPasswordHasher, BCryptPasswordHasher>();
