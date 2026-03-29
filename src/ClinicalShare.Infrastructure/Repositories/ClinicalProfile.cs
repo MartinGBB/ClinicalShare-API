@@ -14,10 +14,27 @@ public class ClinicalProfileRepository(AppDbContext context) : IClinicalProfileR
     await context.SaveChangesAsync();
   }
 
+  public async Task<ClinicalProfile?> GetByIdAsync(Guid Id)
+  {
+    return await context.ClinicalProfile.FirstOrDefaultAsync(cp => cp.Id == Id);
+  }
+
+  public async Task<ClinicalProfile?> GetByUserIdAsync(Guid userId)
+  {
+    return await context.ClinicalProfile
+      .FirstOrDefaultAsync(cp => cp.UserId == userId);
+  }
+
   public async Task RemoveAsync(Guid Id)
   {
     await context.ClinicalProfile
       .Where(cp => cp.Id == Id)
       .ExecuteDeleteAsync();
+  }
+
+  public async Task UpdateAsync(ClinicalProfile clinicalProfile)
+  {
+    context.ClinicalProfile.Update(clinicalProfile);
+    await context.SaveChangesAsync();
   }
 }

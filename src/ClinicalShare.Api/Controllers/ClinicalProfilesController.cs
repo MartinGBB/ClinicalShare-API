@@ -6,17 +6,19 @@ using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
 [Route("api/[controller]")]
-public class ClinicalProfilesController(RegisterClinicalProfileUseCase registerClinicalProfileUseCase) : ControllerBase
+public class ClinicalProfilesController(
+  RegisterClinicalProfileUseCase registerClinicalProfileUseCase,
+  UpdateClinicalProfileUseCase updateClinicalProfileUseCase
+  ) : ControllerBase
 {
-  private readonly RegisterClinicalProfileUseCase _registerClinicalProfileUseCase = registerClinicalProfileUseCase;
 
   [HttpPost]
   public async Task<IActionResult> Register([FromBody] RegisterClinicalProfileRequest request)
   {
     try
     {
-      var clinicalProfileId = await _registerClinicalProfileUseCase.ExecuteAsync(request);
-      return CreatedAtAction(nameof(Register), new { id = clinicalProfileId }, new { id = clinicalProfileId });
+      var accessGuid = await registerClinicalProfileUseCase.ExecuteAsync(request);
+      return CreatedAtAction(nameof(Register), new { accessGuid }, new { accessGuid });
     }
     catch (ArgumentException ex)
     {
@@ -25,6 +27,20 @@ public class ClinicalProfilesController(RegisterClinicalProfileUseCase registerC
     catch (InvalidOperationException ex)
     {
       return Conflict(new { Error = ex.Message });
+    }
+  }
+
+  [HttpPut("{id}")]
+  public async Task<IActionResult> UpdateClinicalProfile(Guid id, [FromBody] UpdateClinicalProfileRequest request)
+  {
+    try
+    {
+      await updateClinicalProfileUseCase.ExecuteAsync(id, request);
+      return NoContent();
+    }
+    catch (KeyNotFoundException ex)
+    {
+      return NotFound(new { Error = ex.Message });
     }
   }
 }

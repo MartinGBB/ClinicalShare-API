@@ -63,6 +63,10 @@ public class ClinicalProfile
     UpdatedAt = DateTime.UtcNow;
   }
 
+  public void UpdateFullName(string fullName)
+  {
+    FullName = fullName;
+  }
   public void UpdateEmergencyContacts(string contactName, string contactPhone)
   {
     EmergencyContactName = contactName;

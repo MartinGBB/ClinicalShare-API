@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Mvc;
 public class UsersController(
   RegisterUserUseCase registerUserUseCase,
   GetUserByIdUseCase getUserByIdUseCase,
+  UpdatePersonalDataUseCase updatePersonalDataUseCase,
   DeleteUserUseCase deleteUserUseCase) : ControllerBase
 {
   private readonly RegisterUserUseCase _registerUserUseCase = registerUserUseCase;
@@ -52,6 +53,20 @@ public class UsersController(
     try
     {
       await deleteUserUseCase.ExecuteAsync(id);
+      return NoContent();
+    }
+    catch (KeyNotFoundException ex)
+    {
+      return NotFound(new { Error = ex.Message });
+    }
+  }
+
+  [HttpPut("{id}")]
+  public async Task<IActionResult> UpdatePersonalData(Guid id, [FromBody] UpdatePersonalDataRequest request)
+  {
+    try
+    {
+      await updatePersonalDataUseCase.ExecuteAsync(id, request);
       return NoContent();
     }
     catch (KeyNotFoundException ex)
