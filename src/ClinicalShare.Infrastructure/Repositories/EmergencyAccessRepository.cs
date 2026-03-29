@@ -20,6 +20,12 @@ public class EmergencyAccessRepository(AppDbContext context) : IEmergencyAccessR
     .ExecuteDeleteAsync();
   }
 
+  public async Task<EmergencyAccess?> GetByClinicalProfileIdAsync(Guid clinicalProfileId)
+  {
+    return await context.EmergencyAccess
+      .FirstOrDefaultAsync(ea => ea.ClinicalProfileId == clinicalProfileId);
+  }
+
   public async Task UpdateAsync(EmergencyAccess emergencyAccess)
   {
     context.EmergencyAccess.Update(emergencyAccess);

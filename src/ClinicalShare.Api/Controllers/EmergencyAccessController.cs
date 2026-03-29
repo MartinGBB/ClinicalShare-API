@@ -6,7 +6,10 @@ using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
 [Route("api/[controller]")]
-public class EmergencyAccessController(CreateEmergencyAccessUseCase createEmergencyAccessUseCase) : ControllerBase
+public class EmergencyAccessController(
+  CreateEmergencyAccessUseCase createEmergencyAccessUseCase,
+  RotateEmergencyAccessUseCase rotateEmergencyAccessUseCase
+  ) : ControllerBase
 {
   [HttpPost]
   public async Task<IActionResult> Create([FromBody] CreateEmergencyAccessRequest request)
@@ -23,6 +26,24 @@ public class EmergencyAccessController(CreateEmergencyAccessUseCase createEmerge
     catch (InvalidOperationException ex)
     {
       return Conflict(new { Error = ex.Message });
+    }
+  }
+
+  [HttpPut("rotate")]
+  public async Task<IActionResult> Update(RotateEmergencyAccessRequest request)
+  {
+    try
+    {
+      var accessGuid = await rotateEmergencyAccessUseCase.ExecuteAsync(request);
+      return Ok(new { accessId = accessGuid });
+    }
+    catch (KeyNotFoundException ex)
+    {
+      return NotFound(new { Error = ex.Message });
+    }
+    catch (ArgumentException ex)
+    {
+      return BadRequest(new { Error = ex.Message });
     }
   }
 }
