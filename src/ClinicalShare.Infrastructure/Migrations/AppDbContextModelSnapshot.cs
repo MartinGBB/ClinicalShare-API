@@ -87,6 +87,52 @@ namespace ClinicalShare.Infrastructure.Migrations
                     b.ToTable("clinical_profile", (string)null);
                 });
 
+            modelBuilder.Entity("ClinicalShare.Domain.Entities.EmergencyAccess", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("AccessGuid")
+                        .HasColumnType("uuid")
+                        .HasColumnName("access_guid");
+
+                    b.Property<Guid>("ClinicalProfileId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("clinical_profile_id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<DateTime>("LastRotationAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_rotation_at");
+
+                    b.Property<string>("PinHash")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("pin_hash");
+
+                    b.HasKey("Id")
+                        .HasName("pk_emergency_access");
+
+                    b.HasIndex("AccessGuid")
+                        .IsUnique()
+                        .HasDatabaseName("ix_emergency_access_access_guid");
+
+                    b.HasIndex("ClinicalProfileId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_emergency_access_clinical_profile_id");
+
+                    b.ToTable("emergency_access", (string)null);
+                });
+
             modelBuilder.Entity("ClinicalShare.Domain.Entities.User", b =>
                 {
                     b.Property<Guid>("Id")
@@ -143,6 +189,16 @@ namespace ClinicalShare.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_clinical_profile_user_user_id");
+                });
+
+            modelBuilder.Entity("ClinicalShare.Domain.Entities.EmergencyAccess", b =>
+                {
+                    b.HasOne("ClinicalShare.Domain.Entities.ClinicalProfile", null)
+                        .WithOne()
+                        .HasForeignKey("ClinicalShare.Domain.Entities.EmergencyAccess", "ClinicalProfileId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_emergency_access_clinical_profile_clinical_profile_id");
                 });
 #pragma warning restore 612, 618
         }
