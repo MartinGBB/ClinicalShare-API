@@ -6,7 +6,10 @@ using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
 [Route("api/[controller]")]
-public class UsersController(RegisterUserUseCase registerUserUseCase, GetUserByIdUseCase getUserByIdUseCase) : ControllerBase
+public class UsersController(
+  RegisterUserUseCase registerUserUseCase,
+  GetUserByIdUseCase getUserByIdUseCase,
+  DeleteUserUseCase deleteUserUseCase) : ControllerBase
 {
   private readonly RegisterUserUseCase _registerUserUseCase = registerUserUseCase;
   private readonly GetUserByIdUseCase _getUserByIdUseCase = getUserByIdUseCase;
@@ -38,6 +41,20 @@ public class UsersController(RegisterUserUseCase registerUserUseCase, GetUserByI
       return Ok(user);
     }
     catch (ArgumentException ex)
+    {
+      return NotFound(new { Error = ex.Message });
+    }
+  }
+
+  [HttpDelete("{id}")]
+  public async Task<IActionResult> Delete(Guid id)
+  {
+    try
+    {
+      await deleteUserUseCase.ExecuteAsync(id);
+      return NoContent();
+    }
+    catch (KeyNotFoundException ex)
     {
       return NotFound(new { Error = ex.Message });
     }

@@ -28,4 +28,11 @@ public class UserRepository(AppDbContext context) : IUserRepository
   {
     return await context.Users.FirstOrDefaultAsync(u => u.Id == id);
   }
+
+  public async Task RemoveAsync(Guid id)
+  {
+    await context.Users
+      .Where(u => u.Id == id)
+      .ExecuteDeleteAsync();
+  }
 }

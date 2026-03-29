@@ -22,6 +22,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<RegisterUserUseCase>();
 builder.Services.AddScoped<GetUserByIdUseCase>();
+builder.Services.AddScoped<DeleteUserUseCase>();
 
 builder.Services.AddScoped<IClinicalProfileRepository, ClinicalProfileRepository>();
 builder.Services.AddScoped<RegisterClinicalProfileUseCase>();

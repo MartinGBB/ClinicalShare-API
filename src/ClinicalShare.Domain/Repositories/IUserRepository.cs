@@ -8,4 +8,5 @@ public interface IUserRepository
   Task<bool> ExistsByEmailAsync(string email);
   Task<bool> ExistsByIdAsync(Guid id);
   Task<User?> GetByIdAsync(Guid id);
+  Task RemoveAsync(Guid id);
 }
