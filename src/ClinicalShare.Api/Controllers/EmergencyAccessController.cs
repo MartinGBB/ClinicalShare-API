@@ -8,8 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 [Route("api/[controller]")]
 public class EmergencyAccessController(
   CreateEmergencyAccessUseCase createEmergencyAccessUseCase,
-  RotateEmergencyAccessUseCase rotateEmergencyAccessUseCase
-  ) : ControllerBase
+  RotateEmergencyAccessUseCase rotateEmergencyAccessUseCase,
+  GetEmergencyProfileUseCase getEmergencyProfileUseCase) : ControllerBase
 {
   [HttpPost]
   public async Task<IActionResult> Create([FromBody] CreateEmergencyAccessRequest request)
@@ -44,6 +44,24 @@ public class EmergencyAccessController(
     catch (ArgumentException ex)
     {
       return BadRequest(new { Error = ex.Message });
+    }
+  }
+
+  [HttpPost("validate")]
+  public async Task<IActionResult> ValidateAccess([FromBody] ValidateEmergencyAccessRequest request)
+  {
+    try
+    {
+      var profileResponse = await getEmergencyProfileUseCase.ExecuteAsync(request);
+      return Ok(profileResponse);
+    }
+    catch (UnauthorizedAccessException ex)
+    {
+      return Unauthorized(new { Error = ex.Message });
+    }
+    catch (KeyNotFoundException ex)
+    {
+      return NotFound(new { Error = ex.Message });
     }
   }
 }

@@ -31,4 +31,10 @@ public class EmergencyAccessRepository(AppDbContext context) : IEmergencyAccessR
     context.EmergencyAccess.Update(emergencyAccess);
     await context.SaveChangesAsync();
   }
+
+  public async Task<EmergencyAccess?> GetByAccessGuidAsync(Guid accessGuid)
+  {
+    return await context.EmergencyAccess
+      .FirstOrDefaultAsync(ea => ea.AccessGuid == accessGuid);
+  }
 }

@@ -8,4 +8,5 @@ public interface IEmergencyAccessRepository
   Task RemoveAsync(Guid id);
   Task UpdateAsync(EmergencyAccess emergencyAccess);
   Task<EmergencyAccess?> GetByClinicalProfileIdAsync(Guid clinicalProfileId);
+  Task<EmergencyAccess?> GetByAccessGuidAsync(Guid accessGuid);
 }

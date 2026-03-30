@@ -32,6 +32,7 @@ builder.Services.AddScoped<UpdateClinicalProfileUseCase>();
 builder.Services.AddScoped<IEmergencyAccessRepository, EmergencyAccessRepository>();
 builder.Services.AddScoped<CreateEmergencyAccessUseCase>();
 builder.Services.AddScoped<RotateEmergencyAccessUseCase>();
+builder.Services.AddScoped<GetEmergencyProfileUseCase>();
 
 // AddSingleton: Cria uma única instância para o gerador de hash
 builder.Services.AddSingleton<IPasswordHasher, BCryptPasswordHasher>();
