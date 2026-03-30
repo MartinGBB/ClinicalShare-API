@@ -9,7 +9,8 @@ using Microsoft.AspNetCore.Mvc;
 public class EmergencyAccessController(
   CreateEmergencyAccessUseCase createEmergencyAccessUseCase,
   RotateEmergencyAccessUseCase rotateEmergencyAccessUseCase,
-  GetEmergencyProfileUseCase getEmergencyProfileUseCase) : ControllerBase
+  GetEmergencyProfileUseCase getEmergencyProfileUseCase,
+  GetBasicEmergencyInfoUseCase getBasicEmergencyInfoUseCase) : ControllerBase
 {
   [HttpPost]
   public async Task<IActionResult> Create([FromBody] CreateEmergencyAccessRequest request)
@@ -44,6 +45,20 @@ public class EmergencyAccessController(
     catch (ArgumentException ex)
     {
       return BadRequest(new { Error = ex.Message });
+    }
+  }
+
+  [HttpGet("{accessGuid}/basic-info")]
+  public async Task<IActionResult> GetBasicInfo(Guid accessGuid)
+  {
+    try
+    {
+      var basicInfo = await getBasicEmergencyInfoUseCase.ExecuteAsync(accessGuid);
+      return Ok(basicInfo);
+    }
+    catch (KeyNotFoundException ex)
+    {
+      return NotFound(new { Error = ex.Message });
     }
   }
 
