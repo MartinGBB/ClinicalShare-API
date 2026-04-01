@@ -2,8 +2,10 @@ namespace ClinicalShare.Api.Controllers;
 
 using ClinicalShare.Application.DTOs.ClinicalProfile;
 using ClinicalShare.Application.UseCases.ClinicalProfile;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class ClinicalProfilesController(

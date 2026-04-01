@@ -2,6 +2,7 @@ namespace ClinicalShare.Api.Controllers;
 
 using ClinicalShare.Application.DTOs.User;
 using ClinicalShare.Application.UseCases.User;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
@@ -33,6 +34,7 @@ public class UsersController(
     }
   }
 
+  [Authorize]
   [HttpGet("{id}")]
   public async Task<IActionResult> GetById(Guid id)
   {
@@ -47,6 +49,7 @@ public class UsersController(
     }
   }
 
+  [Authorize]
   [HttpDelete("{id}")]
   public async Task<IActionResult> Delete(Guid id)
   {
@@ -61,6 +64,7 @@ public class UsersController(
     }
   }
 
+  [Authorize]
   [HttpPut("{id}")]
   public async Task<IActionResult> UpdatePersonalData(Guid id, [FromBody] UpdatePersonalDataRequest request)
   {
