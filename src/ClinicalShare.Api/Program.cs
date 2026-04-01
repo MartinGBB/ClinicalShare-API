@@ -119,4 +119,20 @@ app.UseAuthorization();
 // app.UseHttpsRedirection();
 app.MapControllers(); // Mapeamento das rotas
 
+// Garante que o banco seja criado e atualizado automaticamente ao rodar a API
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    try
+    {
+        var context = services.GetRequiredService<AppDbContext>();
+        context.Database.Migrate(); // Isso roda as suas Migrations automaticamente!
+    }
+    catch (Exception ex)
+    {
+        var logger = services.GetRequiredService<ILogger<Program>>();
+        logger.LogError(ex, "Ocorreu um erro ao migrar o banco de dados.");
+    }
+}
+
 app.Run();

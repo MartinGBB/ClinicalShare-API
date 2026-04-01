@@ -1,0 +1,32 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: clinicalshare_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: clinicalshare_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data # Salva os dados
+
+  api:
+    build:
+      context: .
+      dockerfile: src/ClinicalShare.Api/Dockerfile
+    container_name: clinicalshare_api
+    depends_on:
+      - db
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      # Sobrescreve a connection string para a API achar o container do banco
+      - ConnectionStrings__DefaultConnection=Host=db;Port=5432;Database=clinicalshare_db;Username=postgres;Password=${DB_PASSWORD}
+      - Jwt__Key=${JWT_SECRET}
+# Salva em memoria dados de DB que podem ser recuperados.
+volumes:
+  pgdata:
