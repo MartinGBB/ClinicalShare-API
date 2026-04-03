@@ -19,7 +19,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Configurancao do Banco de Dados
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseNpgsql(connectionString)
+    // options.UseNpgsql(connectionString)
+    options.UseNpgsql(connectionString, b => b.MigrationsAssembly("ClinicalShare.Infrastructure"))
     .UseSnakeCaseNamingConvention());
 
 // Injeção de Dependência
@@ -104,6 +105,17 @@ builder.Services.AddControllers() // Habilita Controllers
             options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
         });
 
+// Configuração do CORS
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowFrontend", policy =>
+    {
+        policy.WithOrigins("http://localhost:4200")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -113,6 +125,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+app.UseCors("AllowFrontend");
 app.UseAuthentication();
 app.UseAuthorization();
 
@@ -126,7 +139,7 @@ using (var scope = app.Services.CreateScope())
     try
     {
         var context = services.GetRequiredService<AppDbContext>();
-        context.Database.Migrate(); // Isso roda as suas Migrations automaticamente!
+        context.Database.Migrate(); // Roda as suas Migrations automaticamente
     }
     catch (Exception ex)
     {

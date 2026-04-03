@@ -11,13 +11,20 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data # Salva os dados
 
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d clinicalshare_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
   api:
     build:
       context: .
       dockerfile: src/ClinicalShare.Api/Dockerfile
     container_name: clinicalshare_api
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     ports:
       - "8080:8080"
     environment:
