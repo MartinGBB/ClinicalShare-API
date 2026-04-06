@@ -8,5 +8,8 @@ public record UserResponse(
   string Name,
   string LastName,
   Gender Gender,
+  string OnboardingStep,
+  Guid? ClinicalProfileId,
+  Guid? AccessGuid,
   DateTime CreatedAt
 );

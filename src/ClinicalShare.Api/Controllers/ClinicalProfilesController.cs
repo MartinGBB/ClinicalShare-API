@@ -19,8 +19,8 @@ public class ClinicalProfilesController(
   {
     try
     {
-      var accessGuid = await registerClinicalProfileUseCase.ExecuteAsync(request);
-      return CreatedAtAction(nameof(Register), new { accessGuid }, new { accessGuid });
+      var clinicalProfileId = await registerClinicalProfileUseCase.ExecuteAsync(request);
+      return CreatedAtAction(nameof(Register), new { clinicalProfileId }, new { clinicalProfileId });
     }
     catch (ArgumentException ex)
     {
