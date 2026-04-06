@@ -111,7 +111,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFrontend", policy =>
     {
-        policy.WithOrigins("http://localhost:4200")
+        policy.WithOrigins("http://localhost:4200", "https://clinicalshare-web.onrender.com")
               .AllowAnyHeader()
               .AllowAnyMethod();
     });
@@ -133,14 +133,14 @@ app.UseAuthorization();
 // app.UseHttpsRedirection();
 app.MapControllers(); // Mapeamento das rotas
 
-// Garante que o banco seja criado e atualizado automaticamente ao rodar a API
+// Banco criado e atualizado automaticamente ao rodar a API
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
     try
     {
         var context = services.GetRequiredService<AppDbContext>();
-        context.Database.Migrate(); // Roda as suas Migrations automaticamente
+        context.Database.Migrate(); // Roda as Migrations automaticamente
     }
     catch (Exception ex)
     {
@@ -149,4 +149,6 @@ using (var scope = app.Services.CreateScope())
     }
 }
 
-app.Run();
+// app.Run();
+var port = Environment.GetEnvironmentVariable("PORT") ?? "8080";
+app.Run($"http://0.0.0.0:{port}");
