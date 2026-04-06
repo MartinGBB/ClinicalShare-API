@@ -1,4 +1,4 @@
-namespace ClinicalShare.Application.DTOs.ClinicalProfile;
+namespace ClinicalShare.Application.DTOs.EmergencyAccess;
 
 public record EmergencyProfileResponse(
     string FullName,

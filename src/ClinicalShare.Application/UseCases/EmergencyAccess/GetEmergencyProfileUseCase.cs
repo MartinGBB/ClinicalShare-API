@@ -1,7 +1,6 @@
 namespace ClinicalShare.Application.UseCases.EmergencyAccess;
 
 using ClinicalShare.Application.DTOs.EmergencyAccess;
-using ClinicalShare.Application.DTOs.ClinicalProfile;
 using ClinicalShare.Domain.Repositories;
 using ClinicalShare.Domain.Services;
 
