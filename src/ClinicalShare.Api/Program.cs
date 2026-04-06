@@ -34,6 +34,7 @@ builder.Services.AddScoped<UpdatePersonalDataUseCase>();
 builder.Services.AddScoped<IClinicalProfileRepository, ClinicalProfileRepository>();
 builder.Services.AddScoped<RegisterClinicalProfileUseCase>();
 builder.Services.AddScoped<UpdateClinicalProfileUseCase>();
+builder.Services.AddScoped<GetClinicalProfileDetailUseCase>();
 
 builder.Services.AddScoped<IEmergencyAccessRepository, EmergencyAccessRepository>();
 builder.Services.AddScoped<CreateEmergencyAccessUseCase>();

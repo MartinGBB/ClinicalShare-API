@@ -10,5 +10,4 @@ public record RegisterClinicalProfileRequest
   public string? Medications { get; set; }
   public string? Diseases { get; set; }
   public string? Surgeries { get; set; }
-  // public string EmergencyPin { get; set; } = null!;
 }

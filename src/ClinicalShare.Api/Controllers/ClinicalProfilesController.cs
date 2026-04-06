@@ -10,9 +10,24 @@ using Microsoft.AspNetCore.Mvc;
 [Route("api/[controller]")]
 public class ClinicalProfilesController(
   RegisterClinicalProfileUseCase registerClinicalProfileUseCase,
-  UpdateClinicalProfileUseCase updateClinicalProfileUseCase
+  UpdateClinicalProfileUseCase updateClinicalProfileUseCase,
+  GetClinicalProfileDetailUseCase getClinicalProfileDetailUseCase
   ) : ControllerBase
 {
+
+  [HttpGet("{clinicalProfileId}")]
+  public async Task<IActionResult> GetClinicalProfileDetail(Guid clinicalProfileId)
+  {
+    try
+    {
+      var basicInfo = await getClinicalProfileDetailUseCase.ExecuteAsync(clinicalProfileId);
+      return Ok(basicInfo);
+    }
+    catch (KeyNotFoundException ex)
+    {
+      return NotFound(new { Error = ex.Message });
+    }
+  }
 
   [HttpPost]
   public async Task<IActionResult> Register([FromBody] RegisterClinicalProfileRequest request)
