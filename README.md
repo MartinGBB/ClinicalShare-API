@@ -39,6 +39,17 @@ O projeto foi construído seguindo os princípios da **Clean Architecture** e **
 
 ---
 
+## 📂 Estrutura de Pastas
+
+```text
+src/
+    ClinicalShare.Api            # Controllers e Configurações de inicialização
+    ClinicalShare.Application    # DTOs, Use Cases e Mapeamentos
+    ClinicalShare.Domain         # Entidades, Enums, Interfaces e Regras de Negócio
+    ClinicalShare.Infrastructure # Contexto do Banco, Repositórios e Serviços Externos
+```
+---
+
 ## 🔐 Segurança e Acesso de Emergência
 
 O sistema utiliza um modelo de segurança em duas etapas para dados sensíveis:
@@ -46,6 +57,13 @@ O sistema utiliza um modelo de segurança em duas etapas para dados sensíveis:
 1.  **Acesso Público Limitado:** O QR Code (AccessGuid) fornece apenas o nome do usuário.
 2.  **Acesso Protegido por PIN:** Para visualizar a ficha médica completa (alergias, doenças, etc.), é necessário validar um PIN de 4 dígitos definido pelo usuário.
 3.  **Rotação de Acesso:** O usuário pode rotacionar seu QR Code a qualquer momento, invalidando o código anterior para maior segurança.
+
+---
+
+## 📍 Principais Endpoints
+
+A API está organizada em módulos de domínio. Para ver a lista completa, parâmetros e testar as requisições, utilize o **Swagger UI**.
+![Swagger ClinicalShare](./public/swagger_doc.png)
 
 ---
 
@@ -87,25 +105,6 @@ O sistema utiliza um modelo de segurança em duas etapas para dados sensíveis:
 
 ---
 
-## 📂 Estrutura de Pastas
-
-```text
-src/
-ClinicalShare.Api            # Controllers e Configurações de inicialização
-ClinicalShare.Application    # DTOs, Use Cases e Mapeamentos
-ClinicalShare.Domain         # Entidades, Enums, Interfaces e Regras de Negócio
-ClinicalShare.Infrastructure # Contexto do Banco, Repositórios e Serviços Externos
-```
-
----
-
-## 📍 Principais Endpoints
-
-A API está organizada em módulos de domínio. Para ver a lista completa, parâmetros e testar as requisições, utilize o **Swagger UI**.
-![Swagger ClinicalShare](./public/swagger_doc.png)
-
----
-
 ## 🔗 Integração
 
 Este serviço é consumido pelo frontend: [ClinicalShare-Web](https://github.com/MartinGBB/ClinicalShare-Web.git)
@@ -125,3 +124,7 @@ Desenvolvido por Martin G Brazón 🚀
 Este projeto está sob a licença MIT. Consulte o arquivo [LICENSE](https://github.com/MartinGBB/ClinicalShare-Api/blob/main/LICENSE) para mais detalhes.
 
 ---
+
+### 🎓 Contexto Acadêmico
+Este projeto foi desenvolvido originalmente como parte da formação da **PUCRS**. Embora tenha nascido em ambiente acadêmico, foi projetado sob padrões rigorosos de engenharia de software para simular um ambiente de produção real.
+
