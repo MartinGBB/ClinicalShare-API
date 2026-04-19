@@ -45,4 +45,20 @@ public class UserTests
     Assert.Equal(email.ToLowerInvariant(), user.Email);
     Assert.NotEqual(Guid.Empty, user.Id);
   }
+
+  [Fact]
+  public void UpdatePersonalData_ShouldUpdateProperties_WhenDataIsValid()
+  {
+    var newLastName = "Sena";
+    var newGender = Gender.O;
+
+    var user = new User("email@emaiL.com", "123", Gender.F, "Mary", "Doe");
+
+    Thread.Sleep(1);
+    user.UpdatePersonalData(user.Name, newLastName, newGender);
+
+    Assert.Equal(newLastName, user.LastName);
+    Assert.Equal(newGender, user.Gender);
+    Assert.True(user.CreatedAt < user.UpdatedAt);
+  }
 }
