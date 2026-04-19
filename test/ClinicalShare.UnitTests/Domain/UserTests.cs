@@ -32,4 +32,17 @@ public class UserTests
     // Assert
     Assert.Equal("Precisa preencher o Email", error.Message);
   }
+
+  [Fact]
+  public void Constructor_ShouldCreateUser_WhenDataIsValid()
+  {
+    // Arrange
+    var email = "email@emaiL.com";
+
+    // Act
+    var user = new User(email, "1234", Gender.F, "John", "Doe");
+    // Assert
+    Assert.Equal(email.ToLowerInvariant(), user.Email);
+    Assert.NotEqual(Guid.Empty, user.Id);
+  }
 }
